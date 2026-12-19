@@ -2676,3 +2676,119 @@ body {
   .ajr-global-atmosphere-glow,
   .ajr-portfolio-atmosphere-glow { filter: none; }
 }
+
+/* --------------------------------------------------------------------------
+   AJR Data 4.0 — WHALE visual system
+   Evoluciona Haniel sin sustituir el logo ni alterar la estructura funcional.
+   -------------------------------------------------------------------------- */
+.ajr-app-shell[data-version="whale"] {
+  --c-app: 6 15 28;
+  --c-surface: 9 24 43;
+  --c-surface-2: 13 35 59;
+  --c-line: 39 73 103;
+  --c-fg: 239 248 255;
+  --c-fg-muted: 204 222 237;
+  --c-fg-subtle: 139 167 190;
+  --c-accent: 45 190 207;
+  --ajr-cyan: 45 212 191;
+  --ajr-blue: 38 148 210;
+  --ajr-violet: 64 125 196;
+  --whale-glow: 38 148 210;
+  background-color: rgb(var(--c-app));
+  background-image:
+    radial-gradient(ellipse at 8% 8%, rgb(var(--whale-glow) / .13), transparent 36rem),
+    radial-gradient(ellipse at 92% 34%, rgb(var(--ajr-cyan) / .075), transparent 42rem),
+    linear-gradient(155deg, rgb(6 15 28), rgb(8 24 42) 52%, rgb(6 15 28));
+}
+html:not(.dark) .ajr-app-shell[data-version="whale"] {
+  --c-app: 239 247 251;
+  --c-surface: 255 255 255;
+  --c-surface-2: 229 241 247;
+  --c-line: 190 211 222;
+  --c-fg: 15 37 54;
+  --c-fg-muted: 52 79 96;
+  --c-fg-subtle: 92 119 136;
+  --c-accent: 10 139 166;
+  --ajr-cyan: 13 148 136;
+  --ajr-blue: 22 112 170;
+  --ajr-violet: 69 105 158;
+  --whale-glow: 28 142 177;
+  background-image:
+    radial-gradient(ellipse at 8% 8%, rgb(var(--whale-glow) / .09), transparent 36rem),
+    radial-gradient(ellipse at 92% 34%, rgb(var(--ajr-cyan) / .07), transparent 42rem),
+    linear-gradient(155deg, rgb(245 250 252), rgb(235 246 250) 52%, rgb(245 250 252));
+}
+.ajr-app-shell[data-version="whale"] .ajr-rail {
+  border: 1px solid rgb(var(--c-line) / .7);
+  background: linear-gradient(165deg, rgb(var(--c-surface) / .97), rgb(var(--c-surface-2) / .96));
+  box-shadow: 0 24px 70px rgb(1 10 20 / .24), inset 0 1px rgb(255 255 255 / .035);
+  backdrop-filter: blur(18px);
+}
+.ajr-app-shell[data-version="whale"] .ajr-nav-link[aria-current="page"] {
+  box-shadow: inset 2px 0 0 rgb(var(--c-accent)), 0 0 24px rgb(var(--whale-glow) / .12);
+}
+.ajr-app-shell[data-version="whale"] .ajr-scroll-progress {
+  background: linear-gradient(90deg, rgb(var(--ajr-cyan)), rgb(var(--ajr-blue)), rgb(var(--ajr-violet)));
+}
+
+@keyframes whale-route-enter {
+  from { opacity: 0; transform: translate3d(-18px, 0, 0); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes whale-sequence-item {
+  from { opacity: 0; transform: translate3d(-10px, 7px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.whale-route-enter > :first-child {
+  animation: whale-route-enter 560ms cubic-bezier(.2,.72,.24,1) both;
+}
+.whale-route-enter > :first-child > *:nth-child(1) { animation: whale-sequence-item 420ms 70ms both; }
+.whale-route-enter > :first-child > *:nth-child(2) { animation: whale-sequence-item 420ms 120ms both; }
+.whale-route-enter > :first-child > *:nth-child(3) { animation: whale-sequence-item 420ms 170ms both; }
+.whale-route-enter > :first-child > *:nth-child(4) { animation: whale-sequence-item 420ms 220ms both; }
+.whale-route-enter > :first-child > *:nth-child(5) { animation: whale-sequence-item 420ms 270ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .whale-route-enter > :first-child,
+  .whale-route-enter > :first-child > * { animation: none !important; }
+}
+.whale-auth-card {
+  border-color: rgb(var(--c-line) / .72);
+  background-image: linear-gradient(145deg, rgb(var(--c-surface) / .96), rgb(var(--c-surface-2) / .86));
+  box-shadow: 0 26px 80px rgb(2 12 24 / .14), inset 0 1px rgb(255 255 255 / .035);
+}
+.whale-auth-card input {
+  border-radius: .8rem;
+  border-color: rgb(var(--c-line) / .9);
+}
+.whale-auth-card button[type="submit"] { border-radius: .85rem; }
+
+html.dark { color-scheme: dark; background: #080f1c; }
+html:not(.dark) { color-scheme: light; background: #eff7fb; }
+html:not(.dark) body {
+  background-color: #eff7fb;
+  background-image:
+    radial-gradient(ellipse at 12% 2%, rgb(22 112 170 / .055), transparent 34rem),
+    radial-gradient(ellipse at 88% 42%, rgb(13 148 136 / .045), transparent 38rem);
+}
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder { color: #647b8b; }
+html:not(.dark) .ajr-app-shell[data-version="whale"] .ajr-rail .text-white,
+html:not(.dark) .ajr-app-shell[data-version="whale"] .whale-auth-card .text-white {
+  color: rgb(var(--c-fg)) !important;
+}
+html:not(.dark) .ajr-app-shell[data-version="whale"] .ajr-rail .text-cyan-200,
+html:not(.dark) .ajr-app-shell[data-version="whale"] .whale-auth-card .text-cyan-200 {
+  color: #0e7490 !important;
+}
+html:not(.dark) .ajr-app-shell[data-version="whale"] .whale-auth-card button .text-white,
+html:not(.dark) .ajr-app-shell[data-version="whale"] .whale-auth-card button.text-white {
+  color: #fff !important;
+}
+html:not(.dark) .ajr-app-shell[data-version="whale"] .whale-auth-card input,
+html:not(.dark) .ajr-app-shell[data-version="whale"] .whale-auth-card textarea {
+  background-color: #fff;
+  color: #0f2536;
+}
+html:not(.dark) .ajr-app-shell[data-version="whale"] .ajr-public-route form label {
+  color: #334b5c;
+}
