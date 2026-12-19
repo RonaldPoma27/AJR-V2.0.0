@@ -1,0 +1,14 @@
+# Runtime Django Whale. Kept separate from Haniel's FastAPI requirements.
+Django>=6.1,<6.2
+djangorestframework>=3.18,<3.19
+psycopg[binary]>=3.2,<4
+PyJWT>=2.10,<3
+bcrypt>=4.3,<5
+httpx>=0.27,<1
+whitenoise>=6.9,<7
+gunicorn>=23,<24
+SQLAlchemy>=2.0,<2.1
+pydantic>=2.9,<3
+pydantic-settings>=2.6,<3
+python-dotenv>=1.0,<2
+tzdata>=2025.2

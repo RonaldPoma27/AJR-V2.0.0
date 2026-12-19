@@ -1,0 +1,4 @@
+-r requirements-whale.txt
+pytest>=8,<10
+pytest-django>=4.11,<5
+coverage>=7,<8
