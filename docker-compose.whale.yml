@@ -1,0 +1,51 @@
+# Staging aislado de Haniel: nunca comparte volumen ni base con producción.
+services:
+  whale-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ajr_whale}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ajr_whale_local_only}
+      POSTGRES_DB: ${POSTGRES_DB:-ajrdata_whale}
+    volumes:
+      - whale_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ajr_whale} -d ${POSTGRES_DB:-ajrdata_whale}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  whale-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.whale
+      args:
+        VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ajr_whale}:${POSTGRES_PASSWORD:-ajr_whale_local_only}@whale-db:5432/${POSTGRES_DB:-ajrdata_whale}
+      ENVIRONMENT: development
+    depends_on:
+      whale-db:
+        condition: service_healthy
+    ports:
+      - "8001:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  whale-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.whale
+      args:
+        VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ajr_whale}:${POSTGRES_PASSWORD:-ajr_whale_local_only}@whale-db:5432/${POSTGRES_DB:-ajrdata_whale}
+      ENVIRONMENT: development
+    command: ["python", "manage.py", "run_outbox_worker"]
+    depends_on:
+      whale-app:
+        condition: service_healthy
+volumes:
+  whale_pgdata:
