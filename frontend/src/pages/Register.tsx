@@ -94,7 +94,8 @@ export default function Register() {
   }
 
   return (
-    <div className="mx-auto max-w-sm px-6 py-16 sm:py-20">
+    <div className="whale-auth-wrap mx-auto w-full max-w-md px-6 py-16 sm:py-20">
+      <div className="whale-auth-card rounded-3xl border border-line/70 bg-surface/80 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
       <h1 className="text-2xl font-bold text-fg">{t("auth.register.title")}</h1>
       <p className="mt-1 text-sm text-fg-subtle">{t("auth.register.subtitle")}</p>
       <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-4">
@@ -126,6 +127,7 @@ export default function Register() {
           {t("auth.register.loginLink")}
         </Link>
       </p>
+      </div>
     </div>
   );
 }

@@ -74,7 +74,8 @@ export default function Login() {
   }
 
   return (
-    <div className="mx-auto max-w-sm px-6 py-16 sm:py-24">
+    <div className="whale-auth-wrap mx-auto w-full max-w-md px-6 py-16 sm:py-24">
+      <div className="whale-auth-card rounded-3xl border border-line/70 bg-surface/80 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
       <h1 className="text-2xl font-bold text-fg">{t("auth.login.title")}</h1>
       <p className="mt-1 text-sm text-fg-subtle">{t("auth.login.subtitle")}</p>
       <form onSubmit={handleSubmit} className="mt-8 space-y-4">
@@ -100,6 +101,7 @@ export default function Login() {
           {t("auth.login.registerLink")}
         </Link>
       </p>
+      </div>
     </div>
   );
 }
