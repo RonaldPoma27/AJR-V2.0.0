@@ -9,22 +9,23 @@ import FloatingSidebar from "./FloatingSidebar";
 import Footer from "./Footer";
 import { SidebarDrawer } from "./Sidebar";
 
-const RAIL_KEY = "ajrdata_rail_collapsed";
+const RAIL_KEY = "ajrdata_whale_rail_collapsed";
 
 function readCollapsed(): boolean {
   try {
-    return localStorage.getItem(RAIL_KEY) === "1";
+    // Whale starts compact; an explicit "0" is the user's persisted expanded choice.
+    return localStorage.getItem(RAIL_KEY) !== "0";
   } catch {
-    return false; // storage bloqueado: arrancamos expandido
+    return true; // storage bloqueado: arrancamos contraído
   }
 }
 
 /**
- * Marco inmersivo de todo el sitio (v3.6 Haniel).
+ * Marco inmersivo de todo el sitio (v4.0 Whale).
  * - Escritorio: Sidebar FLOTANTE colapsable a la izquierda; sin header fijo, el contenido ocupa
  *   toda la pantalla y solo reserva `--rail-w` (ver `.ajr-shell` en index.css).
  * - Móvil/tablet: navbar compacta con identidad AJR, idioma y acceso al drawer flotante existente.
- * - Cada ruta se remonta con `key` y entra con la animación `ajr-route-in` (respeta reduced-motion).
+ * - Cada ruta se remonta con `key` y entra con la animación `whale-route-enter` (respeta reduced-motion).
  * - Con sesión: burbuja de chat de soporte, salvo en /cuenta/soporte (ya es pantalla completa).
  */
 export default function AppLayout() {
@@ -53,7 +54,7 @@ export default function AppLayout() {
   const isPublicVisualRoute = !pathname.startsWith("/admin") && !pathname.startsWith("/cuenta");
 
   return (
-    <div className="ajr-app-shell ajr-shell relative isolate flex min-h-screen flex-col" data-rail={collapsed ? "collapsed" : "expanded"} data-portfolio-route={isPortfolioRoute ? "true" : undefined}>
+    <div className="ajr-app-shell ajr-shell relative isolate flex min-h-screen flex-col" data-version="whale" data-rail={collapsed ? "collapsed" : "expanded"} data-portfolio-route={isPortfolioRoute ? "true" : undefined}>
       {isPortfolioRoute ? <PortfolioAtmosphere /> : <ReactiveBackground />}
       <FloatingSidebar collapsed={collapsed} onToggle={() => setCollapsed((v) => !v)} hasSession={hasSession} />
 
@@ -65,8 +66,8 @@ export default function AppLayout() {
       <div className={`ajr-shell-body relative z-10 flex min-w-0 flex-1 flex-col ${isPortfolioRoute ? "ajr-shell-body--portfolio" : ""}`}>
         <main
           key={pathname}
-          className={`app-main relative flex-1 pt-20 lg:pt-0 ${isPublicVisualRoute ? "ajr-public-route" : ""} ${pathname === "/" ? "ajr-home-route" : "ajr-internal-route"}`}
-          data-route={pathname}
+          className={`app-main whale-route-enter relative flex-1 pt-20 lg:pt-0 ${isPublicVisualRoute ? "ajr-public-route" : ""} ${pathname === "/" ? "ajr-home-route" : "ajr-internal-route"}`}
+          data-route={pathname} data-transition="whale-sequential"
         >
           <Outlet />
         </main>

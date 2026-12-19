@@ -91,7 +91,7 @@ export default function FloatingSidebar({
       )}
 
       <nav className="flex-1 overflow-y-auto px-2 pb-3" aria-label={t("nav.main")}>
-        <Group title={t("sidebar.site")} items={PUBLIC_ITEMS} collapsed={collapsed} />
+        <Group title="GENERAL" items={PUBLIC_ITEMS} collapsed={collapsed} />
         {hasSession && <Group title={t("sidebar.account")} items={ACCOUNT_ITEMS} collapsed={collapsed} />}
         {hasSession && me?.role === "USER" && <Group items={USER_ITEMS} collapsed={collapsed} />}
         {hasSession && isStaff(me?.role) && (
